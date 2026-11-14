@@ -5,6 +5,7 @@ import com.dalogin.client.ServiceClient;
 import com.dalogin.persistence.account.AccountManager;
 import com.dalogin.persistence.devicesession.DeviceSessionManager;
 import com.dalogin.servlets.responsemap.AdminResponses;
+import com.dalogin.servlets.routing.AdminRoute;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -108,7 +109,7 @@ public class AdminServlet extends HttpServlet {
         if ("S".equals(activationResponse)) {
             handleActivationRequired(request, response, session, deviceId, user, token);
         } else if (token != null) {
-            handleLoginForActivedUser(request, response, session, deviceId, user, token);
+            mainAdminServiceDispatcher(request, response, session, deviceId, user, token);
         } else {
             AdminResponses.error(response, 502, "Invalid token or session");
         }
@@ -127,14 +128,13 @@ public class AdminServlet extends HttpServlet {
         }
 
         AdminResponses.prepareActivationRequired(response, token2.get(0));
-
         Map<String, String> attributes = buildAttributes(session, user, token2.get(0));
-        callServiceAndRespond(response, request, user, token, attributes);
+        callUserService(response, request, user, token, attributes);
     }
 
-    private void handleLoginForActivedUser(HttpServletRequest request, HttpServletResponse response, HttpSession session,
-                                            String deviceId, String user, String token)
+    private void mainAdminServiceDispatcher(HttpServletRequest request, HttpServletResponse response, HttpSession session, String deviceId, String user, String token)
             throws ServletException, IOException, CertificateException, KeyStoreException, NoSuchAlgorithmException, KeyManagementException {
+
         List<String> token2;
         try {
             token2 = deviceSessionManager.getToken2(deviceId);
@@ -144,39 +144,17 @@ public class AdminServlet extends HttpServlet {
         }
 
         Map<String, String> attributes = buildAttributes(session, user, token2.get(0));
-        if (isNewsSettingsRequest(request)) {
-            callNewsSettingsAndRespond(response, request, attributes);
-        } else {
-            callServiceAndRespond(response, request, user, token, attributes);
-        }
-    }
 
-    private void callNewsSettingsAndRespond(HttpServletResponse response, HttpServletRequest request,
-                                            Map<String, String> attributes)
-            throws IOException, CertificateException, KeyStoreException, NoSuchAlgorithmException, KeyManagementException {
-        ServiceClient client = new ServiceClient(SystemConstants.getServiceUrl() + "/mbook-1", request, attributes);
-        int status;
-        String contentType;
-        String responseBody;
-        try {
-            Response apiResponse;
-            if ("PUT".equals(request.getMethod())) {
-                StringWriter body = new StringWriter();
-                request.getReader().transferTo(body);
-                apiResponse = client.callPutNewsScreen(body.toString());
-            } else {
-                apiResponse = client.callGetNewsScreen();
+        AdminRoute route = AdminRoute.resolve(request);
+        switch (route) {
+            case AdminRoute.GetUser ignored -> callUserService(response, request, user, token, attributes);
+            case AdminRoute.callGetNewsScreen ignored -> callGetNewsSettingsService(response, request, attributes);
+            case AdminRoute.callPutNewsScreen ignored -> callPutNewsSettingsService(response, request, attributes);
+            case AdminRoute.MethodNotAllowed methodNotAllowed -> {
+                response.setHeader("Allow", methodNotAllowed.allowedMethods());
+                response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
             }
-            try (Response upstream = apiResponse) {
-                status = upstream.getStatus();
-                contentType = upstream.getMediaType() == null
-                        ? "application/json" : upstream.getMediaType().toString();
-                responseBody = upstream.hasEntity() ? upstream.readEntity(String.class) : "";
-            }
-        } finally {
-            client.close();
         }
-        AdminResponses.newsSettingsDownstream(response, status, contentType, responseBody);
     }
 
     private Map<String, String> buildAttributes(HttpSession session, String user, String token2) {
@@ -187,8 +165,8 @@ public class AdminServlet extends HttpServlet {
         return attributes;
     }
 
-    private void callServiceAndRespond(HttpServletResponse response, HttpServletRequest request, String user,
-                                        String token, Map<String, String> attributes)
+    private void callUserService(HttpServletResponse response, HttpServletRequest request, String user,
+                                 String token, Map<String, String> attributes)
             throws IOException, CertificateException, KeyStoreException, NoSuchAlgorithmException, KeyManagementException {
         String serviceUrl = SystemConstants.getServiceUrl();
         ServiceClient client = new ServiceClient(serviceUrl + "/mbook-1", request, attributes);
@@ -197,5 +175,47 @@ public class AdminServlet extends HttpServlet {
         client.close();
 
         AdminResponses.downstreamBody(response, responseBody);
+    }
+
+    private void callGetNewsSettingsService(HttpServletResponse response, HttpServletRequest request, Map<String, String> attributes)
+        throws IOException, CertificateException, KeyStoreException,
+               NoSuchAlgorithmException, KeyManagementException {
+
+        ServiceClient client = new ServiceClient(SystemConstants.getServiceUrl() + "/mbook-1", request, attributes);
+
+        try {
+            forwardNewsSettingsResponse(response, client.callGetNewsScreen());
+            }
+        finally {
+            client.close();
+        }
+    }
+
+    private void callPutNewsSettingsService(HttpServletResponse response, HttpServletRequest request, Map<String, String> attributes)
+        throws IOException, CertificateException, KeyStoreException,
+               NoSuchAlgorithmException, KeyManagementException {
+
+        ServiceClient client = new ServiceClient(SystemConstants.getServiceUrl() + "/mbook-1", request, attributes);
+
+        try {
+            StringWriter body = new StringWriter();
+            request.getReader().transferTo(body);
+            forwardNewsSettingsResponse(response, client.callPutNewsScreen(body.toString()));
+        }
+        finally {
+            client.close();
+        }
+    }
+
+    private void forwardNewsSettingsResponse(HttpServletResponse response, Response apiResponse) throws IOException {
+
+        try (Response upstream = apiResponse) {
+            int status = upstream.getStatus();
+
+            String contentType = upstream.getMediaType() == null ? "application/json" : upstream.getMediaType().toString();
+            String responseBody = upstream.hasEntity() ? upstream.readEntity(String.class) : "";
+
+            AdminResponses.newsSettingsDownstream(response, status, contentType, responseBody);
+        }
     }
 }
