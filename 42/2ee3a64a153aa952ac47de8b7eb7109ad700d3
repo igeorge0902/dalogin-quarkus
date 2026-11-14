@@ -1,0 +1,55 @@
+src/main/java/com/dalogin/servlets/AdminServlet.java
+  s_63a3016d63c3e5::t_aa96da41630cb3 209-215,217-220
+  s_63a3016d63c3e5::t_e5d9dd50234376 150
+  s_63a3016d63c3e5::t_eb483cc155fcf2 179-192
+  s_63a3016d63c3e5::t_1d9be1a0b69851 203
+  s_63a3016d63c3e5::t_4ec9a535824995 193,195-197,199-202,204-208
+  s_63a3016d63c3e5::t_843b800f01fcd2 194
+  s_63a3016d63c3e5::t_b3d17eb6844feb 152
+  s_63a3016d63c3e5::t_155aac1cc95670 198
+  s_63a3016d63c3e5::t_428ee2064aafad 149
+  s_63a3016d63c3e5::t_dff1e7d7fde0a3 151
+  h_d154d11af00b83 8,112,135,137,216
+  s_63a3016d63c3e5::t_b4a36ee18ab44d 153
+  s_63a3016d63c3e5::t_003fab165dbe59 148
+  s_63a3016d63c3e5::t_283d69db78511d 154-155
+  h_d154d11af00b83 132,168-169
+pom.xml
+  h_d154d11af00b83 10
+src/main/java/com/dalogin/servlets/routing/AdminRoute.java
+  h_d154d11af00b83 1-2,4,6
+  s_63a3016d63c3e5::t_896b576b0caa86 21
+  s_63a3016d63c3e5::t_8e17cd97a4b053 29
+  s_63a3016d63c3e5::t_2ee49c89c7cbee 8
+  s_63a3016d63c3e5::t_6340ef103f2e25 9
+  s_63a3016d63c3e5::t_22dae71e4de89a 5
+  s_63a3016d63c3e5::t_385ca500fe24db 12
+  s_63a3016d63c3e5::t_112d7c0b05ff6c 10
+  s_63a3016d63c3e5::t_522812a7d874f5 13,25-27,32
+  s_63a3016d63c3e5::t_6008e18a014b5e 28,31
+  s_63a3016d63c3e5::t_a82cfdb8283077 20
+  s_63a3016d63c3e5::t_c14bae006559ef 11,14-19,22-24,30
+  s_63a3016d63c3e5::t_09f547424091e3 7
+  h_d154d11af00b83 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "422ee3a64a153aa952ac47de8b7eb7109ad700d3",
+  "prompts": {},
+  "humans": {
+    "h_d154d11af00b83": {
+      "author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  },
+  "sessions": {
+    "s_63a3016d63c3e5": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1794687583411",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  }
+}
