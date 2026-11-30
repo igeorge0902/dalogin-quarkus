@@ -4,6 +4,7 @@ import com.dalogin.client.filter.RequestFilter;
 import com.dalogin.client.filter.ClientCallRequestFilter;
 import com.dalogin.client.filter.ClientCallResponseFilter;
 import com.dalogin.client.service.Device;
+import com.dalogin.client.service.NewsEvents;
 import com.dalogin.client.service.NewsSettings;
 import com.dalogin.client.service.Purchases;
 import com.dalogin.client.service.User;
@@ -96,6 +97,40 @@ public class ServiceClient {
         NewsSettings settings = target.proxy(NewsSettings.class);
         Response response = settings.putNewsScreen(json);
         logOutboundResponse("callPutNewsScreen", "PUT", "/rest/news-settings/screen", response.getStatus());
+        return response;
+    }
+
+    public Response callGetNewsEventsSummary(boolean includeRead) {
+        logOutboundRequest("callGetNewsEventsSummary", "GET", "/rest/news-events/summary",
+                Map.of("includeRead", String.valueOf(includeRead)));
+        NewsEvents events = target.proxy(NewsEvents.class);
+        Response response = events.getSummary(includeRead);
+        logOutboundResponse("callGetNewsEventsSummary", "GET", "/rest/news-events/summary", response.getStatus());
+        return response;
+    }
+
+    public Response callPostNewsEventsDetails(String json) {
+        logOutboundRequest("callPostNewsEventsDetails", "POST", "/rest/news-events/details", Map.of());
+        NewsEvents events = target.proxy(NewsEvents.class);
+        Response response = events.postDetails(json);
+        logOutboundResponse("callPostNewsEventsDetails", "POST", "/rest/news-events/details", response.getStatus());
+        return response;
+    }
+
+    public Response callPostNewsEventsMarkRead(String json) {
+        logOutboundRequest("callPostNewsEventsMarkRead", "POST", "/rest/news-events/mark-read", Map.of());
+        NewsEvents events = target.proxy(NewsEvents.class);
+        Response response = events.postMarkRead(json);
+        logOutboundResponse("callPostNewsEventsMarkRead", "POST", "/rest/news-events/mark-read", response.getStatus());
+        return response;
+    }
+
+    public Response callDeleteNewsEvent(String eventId) {
+        logOutboundRequest("callDeleteNewsEvent", "DELETE", "/rest/news-events",
+                Map.of("eventId", sanitize("eventId", eventId)));
+        NewsEvents events = target.proxy(NewsEvents.class);
+        Response response = events.deleteMessage(eventId);
+        logOutboundResponse("callDeleteNewsEvent", "DELETE", "/rest/news-events", response.getStatus());
         return response;
     }
 
