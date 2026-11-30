@@ -1,0 +1,36 @@
+src/main/java/com/dalogin/client/service/NewsEvents.java
+  s_5955723e04c5e2::t_22ca0d74decc43 1-31,33
+  s_252e71bc50ba78::t_c946f972a94b96 32
+src/main/java/com/dalogin/servlets/responsemap/NewsEventsResponses.java
+  s_5955723e04c5e2::t_107c0174ce747c 1-11,15-23,26,28,31-59
+  s_252e71bc50ba78::t_7201b9b72434c8 12-14,24-25,27,29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4c96aad7af58509b0862ede13aae4710ddc22a5",
+  "prompts": {},
+  "humans": {
+    "h_d154d11af00b83": {
+      "author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  },
+  "sessions": {
+    "s_252e71bc50ba78": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "2d28c523-c0e0-48b9-b685-f6fda70a3ea1",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    },
+    "s_5955723e04c5e2": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "5179e558-815f-40ec-af8c-cf2c436022f6",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  }
+}
