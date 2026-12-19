@@ -1,0 +1,56 @@
+src/main/resources/application.properties
+  s_7728d2d4dfd7ab::t_5bb157fc0f42bd 20
+  s_7728d2d4dfd7ab::t_9fbd78098c467f 10-11
+  s_b55909865c1348::t_500013bf3262ca 21
+README.md
+  s_eee9baa5833176::t_75d7e1848bbe55 55
+  s_1b67e77a01fb5d::t_ade3b14e742fc9 85-97
+  s_eee9baa5833176::t_f8fc615819cde5 61-62,72,76-77,80,98-103,109
+pom.xml
+  s_7728d2d4dfd7ab::t_bba2fc1f41e9cd 9,15,17,36,57,62,69,76,83,88,95,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1e05d7213decac3b3963d54515f9d32a8e863fe",
+  "prompts": {},
+  "humans": {
+    "h_d154d11af00b83": {
+      "author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  },
+  "sessions": {
+    "s_1b67e77a01fb5d": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "da5cf1a8-1074-46d3-ac74-8f602b3b14b0",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    },
+    "s_7728d2d4dfd7ab": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "fe74fcf5-6785-4874-92e4-b84db7f86e75",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    },
+    "s_b55909865c1348": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "0cc05c19-64bb-44be-851e-39ffbd040991",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    },
+    "s_eee9baa5833176": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "eae329b4-602a-40ab-a92b-5fd69042ff76",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  }
+}
